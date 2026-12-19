@@ -1,0 +1,99 @@
+GESTIONNAIRE DE FICHIERS ASEI — V1.0 TEST
+========================================
+
+Application indépendante, locale, sans Supabase. Aucun fichier Excel réel
+n'est inclus dans cette archive. Les trois applications existantes ne sont
+pas modifiées.
+
+INSTALLATION PWA
+1. Décompresser l'archive dans un dossier neuf.
+2. Déposer les fichiers à la racine d'un NOUVEAU dépôt GitHub dédié à
+   Gestionnaire de fichiers ASEI, puis publier GitHub Pages par le processus
+   habituel. Ne pas remplacer un des trois dépôts des applications existantes.
+3. Ouvrir l'adresse HTTPS dans Vivaldi ou Chrome à jour.
+4. Via le menu du navigateur, installer l'application sur le bureau.
+   L'application est utilisable hors ligne après chargement du cache.
+   Seuls les fichiers de l'application doivent être déposés sur GitHub :
+   NE PAS publier les fichiers Excel de travail ni leurs sauvegardes.
+
+UTILISATION
+- Pour les sources, sélectionner Documents/fichiers/source.
+- Pour le classeur général, sélectionner Documents/fichiers/fichier appli.
+- Le dossier des sauvegardes est facultatif : sinon, sauvegarde dans le
+  dossier général.
+- Les dossiers sont mémorisés localement; le navigateur peut demander
+  de rétablir les permissions après fermeture ou redémarrage.
+- Les fichiers XLSX sont proposés selon leur nom et leur date de modification.
+  Sélection manuelle possible pour tous les noms et onglets. Les suggestions
+  ne sont pas une preuve d'identité du fichier : vérifier avant import.
+- Dans Classeur général, sélectionner le fichier puis Lire les onglets.
+- Cocher les imports voulus, choisir chaque fichier et Lire les onglets.
+- Sélectionner l'onglet source et l'onglet destination.
+- Pour le stock, la dernière ligne est proposée selon les cellules utiles
+  hors formules préremplies. Saisir ou vérifier la dernière ligne et cocher
+  explicitement sa confirmation. Les réglages de colonnes restent modifiables.
+- Afficher l'aperçu. Vérifier les lignes, les destinations, les avertissements.
+- Créer la copie et la sauvegarde. La sauvegarde est une copie fidèle de
+  l'original; le nouveau fichier contient les données mises à jour.
+  Les deux fichiers sont vérifiés après écriture (longueur et CRC32).
+  Aucun remplacement automatique du fichier général : ouvrir et contrôler
+  le fichier généré avant de décider de l'utiliser à sa place.
+  Sans dossier PWA, sélection manuelle de fichiers et téléchargement possible;
+  télécharger d'abord la sauvegarde, puis le fichier généré.
+- Copier des fichiers : choisir deux dossiers indépendants, sélectionner des
+  fichiers puis copier. Un nom déjà présent est suffixé pour éviter son
+  écrasement. Sur Android le sélecteur système peut adapter l'extension d'un
+  fichier selon son type. Toujours vérifier la destination affichée.
+- Historique : opérations locales uniquement, 100 dernières entrées.
+
+CORRESPONDANCES INITIALES CONFIRMÉES
+Parc : source C -> A (Numéro GLPI), H -> B (Type GLPI),
+I -> C (Fabricant), J -> D (Modèle GLPI), K -> E (Numéro de série).
+Destination anc, source et destination à partir de la ligne 2.
+Utilisateurs : B -> A (Nom de famille), C -> B (Prénom),
+D -> C (E-mails). Destination utilisateur, ligne 2.
+L'identifiant de la colonne A source n'est pas importé.
+Stock : A:R vers A:R, source ligne 2 jusqu'à la dernière ligne confirmée,
+destination Gestion  Entrée ligne 3 (en-têtes des lignes 1 et 2 préservés).
+Les formules sont copiées sous forme de valeurs enregistrées dans Gestion Entrée.
+Les formats numériques du stock sont conservés sans remplacer le reste
+de la mise en forme du classeur général.
+L'option de copie intégrale reprend SEULEMENT l'onglet source sélectionné
+sous son nom exact, avec formules, styles et paramètres d'impression pris en charge.
+Un onglet homonyme dans la copie est remplacé; les autres onglets sont gardés.
+Feuil1 et Etab ne sont pas écrasés par la copie intégrale.
+L'import remplace les anciennes valeurs des colonnes ciblées (pas d'ajout en
+double), efface le surplus de ces colonnes si la nouvelle liste est plus courte,
+et conserve les autres colonnes, en-têtes et onglets.
+Les lignes internes vides sont conservées dans la structure source.
+
+LIMITES DE CETTE VERSION TEST
+- XLSX uniquement pour l'actualisation; fichiers de 32 Mo maximum.
+- Chrome/Vivaldi et Android System WebView récents nécessaires
+  (CompressionStream et DecompressionStream deflate-raw).
+- Copie intégrale : objets Excel intégrés complexes non pris en charge
+  (dessins, tableaux structurés, macros, liens externes, extensions complexes).
+  Un onglet comportant une dépendance non prise en charge est refusé.
+  Les formules dont les valeurs ne sont pas enregistrées peuvent nécessiter
+  d'ouvrir puis d'enregistrer le fichier source dans Excel.
+- Les fichiers générés doivent être ouverts dans Excel pour contrôle visuel.
+  Excel recalcule les formules à l'ouverture.
+- Aucun accès automatique à Teams, OneDrive, ni aux fichiers à distance.
+- Les sauvegardes XLSX sont non chiffrées, comme les sources : utiliser
+  seulement des dossiers approuvés et protégés par l'organisation.
+- Planning / calendrier et Suivi Proximité : volontairement reportés.
+
+CONTRÔLES RÉALISÉS EN ATELIER
+Avec des copies de travail des classeurs fournis, moteur JavaScript testé
+dans Node.js y compris le bundle navigateur réellement distribué :
+  Parc : 5 745 lignes utiles, 5 colonnes, valeurs identiques.
+  Utilisateurs : 4 460 lignes utiles, 3 colonnes, valeurs identiques.
+  Stock avec dernière ligne 510 : 501 lignes utiles, 548 formules
+  conservées dans l'onglet daté et valeurs mises en correspondance.
+  Les dates importées, styles des cellules de l'onglet daté, formules,
+  9 groupes de mises en forme conditionnelles, archives ZIP et conservation
+  bit à bit des XML de Feuil1 et Etab ont été vérifiés avec openpyxl.
+  Deuxième génération avec limite réduite : retrait du surplus et remplacement
+  de l'onglet homonyme sans duplication; protection des onglets auxiliaires.
+Compilation APK, déploiement GitHub et essais avec Excel/Android/Vivaldi/Chrome
+non réalisés dans cet environnement; les tests utilisateur restent nécessaires.

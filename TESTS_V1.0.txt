@@ -1,0 +1,67 @@
+GESTIONNAIRE DE FICHIERS ASEI V1.0 TEST — compte rendu
+Plateforme : Android / PWA Vivaldi / PWA Chrome
+Utiliser exclusivement des copies des fichiers sources et du général pour les premiers tests.
+
+Installation :
+[ ] Affichage V1.0 TEST
+[ ] Application indépendante des trois applications ASEI
+[ ] Démarrage depuis l'icône (bureau / téléphone)
+[ ] Fonctionnement après coupure Internet
+
+Dossiers et sélection :
+[ ] Sélection du dossier des sources
+[ ] Sélection du dossier du classeur général
+[ ] Sélection facultative d'un dossier sauvegardes
+[ ] Conservation des dossiers après fermeture et redémarrage
+[ ] Réautorisation / modification d'un dossier
+[ ] Sélection manuelle d'un fichier renommé
+[ ] Sélection d'un onglet renommé
+[ ] Conservation des correspondances personnalisées
+
+Parc et utilisateurs :
+[ ] Parc C/H/I/J/K vers A/B/C/D/E de anc
+[ ] Utili B/C/D vers A/B/C de utilisateur
+[ ] Identification / en-têtes corrects dans l'aperçu
+[ ] Nombre de lignes cohérent avec les sources
+[ ] Autres colonnes et onglets conservés
+[ ] Import répété sans doublons
+
+Stock :
+[ ] Proposition de dernière ligne (hors formules préremplies)
+[ ] Modification manuelle possible
+[ ] Confirmation de dernière ligne obligatoire
+[ ] A:R de ligne 2 à la limite choisie vers Gestion  Entrée à partir de ligne 3
+[ ] En-têtes fusionnés des deux premières lignes conservés
+[ ] Dates correctement affichées
+[ ] Valeurs des formules dans Gestion  Entrée
+[ ] Copie de l'onglet daté sélectionné (nom exact)
+[ ] Formules, styles, mise en forme conditionnelle et impression dans cet onglet
+[ ] Feuil1 et Etab intacts
+[ ] Pas de copie des autres onglets de la source
+[ ] Nouveau nom d'onglet lors du changement de période
+[ ] Réimport du même onglet sans doublon
+[ ] Limite réduite : anciennes valeurs en surplus retirées
+
+Génération et sécurité :
+[ ] Aperçu avant création
+[ ] Avertissement si changement d'en-tête
+[ ] Sélection individuelle des imports
+[ ] Protection si le fichier change après lecture
+[ ] Sauvegarde physique du fichier général original
+[ ] Classeur généré dans le bon dossier
+[ ] Original et sources strictement inchangés
+[ ] Ouverture du résultat dans Excel sans message de réparation
+[ ] Deux créations successives sans écrasement
+[ ] Annulation / refus d'autorisation géré sans perte
+
+Copier des fichiers :
+[ ] Sélection de deux dossiers dédiés
+[ ] Sélection individuelle et multiple
+[ ] Tout sélectionner / désélectionner
+[ ] Copie de plusieurs types de fichiers
+[ ] Fichiers réels présents dans la destination
+[ ] Deux copies successives sans écrasement
+[ ] Fichiers sources inchangés
+[ ] Historique local
+
+Remarques :
